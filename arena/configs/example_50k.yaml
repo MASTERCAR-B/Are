@@ -1,0 +1,39 @@
+# Example account config for arena runs.
+#
+# Mirrors a typical $50K prop-firm evaluation (4% trailing EOD DD, 6%
+# profit target, $750 max trade risk). Copy this file, rename it, and
+# change the caps to match the firm/account you want to model.
+#
+# All field names mirror the env-var names a typical live router uses
+# (DX_MAX_TRADE_RISK_USD, DX_MAX_OPEN_RISK_USD, DX_MAX_LIVE_POSITIONS).
+
+account_name: example_50k
+initial_balance_usd: 50000
+
+# Drawdown gate. ``trailing_eod`` = trailing EOD; ``static`` = static from
+# initial balance.
+dd_cap_pct: 4.0
+dd_mode: trailing_eod
+dd_floor_at_initial: true
+
+# Optional profit target. Run ends as PASS once balance exceeds initial * (1 + pct/100).
+profit_target_pct: 6.0
+
+# Optional intraday daily-loss check. ``daily_loss_basis`` = ``initial_balance`` or ``current``.
+daily_loss_limit_pct: 1.0
+daily_loss_basis: initial_balance
+
+# Per-trade and per-account risk caps. The router rejects candidates
+# whose required risk would breach these.
+max_trade_risk_usd: 750
+max_open_risk_usd: 750
+max_live_positions: 6
+max_positions_per_direction: 6
+hedge_forbidden_per_asset: true
+
+# Per-asset leverage caps (applied AFTER risk-based sizing). Symbols
+# without an entry fall back to ``default``.
+leverage_caps:
+  default: 2
+  BTC: 5
+  ETH: 5
